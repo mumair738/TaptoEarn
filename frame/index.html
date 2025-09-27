@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Tap to Earn - Farcaster Frame</title>
+  
+  <!-- Farcaster Frame Metadata -->
+  <meta property="fc:frame" content="vNext" />
+  <meta property="fc:frame:image" content="/api/frame/image" />
+  <meta property="fc:frame:button:1" content="Tap to Earn" />
+  <meta property="fc:frame:post_url" content="/api/frame/tap" />
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Tap to Earn - Farcaster Frame" />
+  <meta property="og:description" content="Earn ZORA and AVNT tokens daily on Base network" />
+  <meta property="og:image" content="/api/frame/image" />
+  <meta property="og:type" content="website" />
+  
+  <style>
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: linear-gradient(135deg, #0f1419 0%, #1a2332 100%);
+      color: white;
+      margin: 0;
+      padding: 40px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    
+    .container {
+      max-width: 600px;
+      width: 100%;
+    }
+    
+    h1 {
+      font-size: 3em;
+      margin-bottom: 0.5em;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: bold;
+    }
+    
+    .subtitle {
+      font-size: 1.5em;
+      color: #06b6d4;
+      margin-bottom: 1em;
+      font-weight: 600;
+    }
+    
+    .description {
+      font-size: 1.1em;
+      color: #94a3b8;
+      margin-bottom: 2em;
+      line-height: 1.6;
+    }
+    
+    .rewards {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 3em 0;
+      flex-wrap: wrap;
+    }
+    
+    .reward-card {
+      background: rgba(59, 130, 246, 0.1);
+      border: 2px solid rgba(59, 130, 246, 0.3);
+      border-radius: 16px;
+      padding: 30px 20px;
+      min-width: 140px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .reward-symbol {
+      font-size: 1.8em;
+      font-weight: bold;
+      color: #3b82f6;
+      margin-bottom: 10px;
+    }
+    
+    .reward-amount {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      font-size: 1.2em;
+      color: #10b981;
+      font-weight: 600;
+    }
+    
+    .frame-info {
+      background: rgba(15, 20, 25, 0.7);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: 12px;
+      padding: 30px;
+      margin: 2em 0;
+      backdrop-filter: blur(10px);
+    }
+    
+    .frame-info h3 {
+      color: #3b82f6;
+      font-size: 1.3em;
+      margin-bottom: 1em;
+    }
+    
+    .frame-info p {
+      color: #94a3b8;
+      margin-bottom: 1em;
+      line-height: 1.5;
+    }
+    
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 2em 0;
+    }
+    
+    .feature {
+      background: rgba(15, 20, 25, 0.5);
+      border-left: 4px solid #3b82f6;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    
+    .feature h4 {
+      color: #3b82f6;
+      margin-bottom: 10px;
+      font-size: 1.1em;
+    }
+    
+    .feature p {
+      color: #94a3b8;
+      font-size: 0.9em;
+      margin: 0;
+    }
+    
+    .network-info {
+      margin-top: 3em;
+      font-size: 0.9em;
+      color: #6b7280;
+    }
+    
+    .network-info p {
+      margin: 5px 0;
+    }
+    
+    .highlight {
+      color: #10b981;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>TAP TO EARN</h1>
+    <div class="subtitle">FARCASTER</div>
+    <div class="description">
+      Earn ZORA and AVNT tokens daily by interacting with this Farcaster Frame
+    </div>
+    
+    <div class="rewards">
+      <div class="reward-card">
+        <div class="reward-symbol">ZORA</div>
+        <div class="reward-amount">+0.00001</div>
+      </div>
+      <div class="reward-card">
+        <div class="reward-symbol">AVNT</div>
+        <div class="reward-amount">+0.000001</div>
+      </div>
+    </div>
+    
+    <div class="frame-info">
+      <h3>🚀 How to Use This Frame</h3>
+      <p>1. <strong>Share this URL</strong> in a Farcaster cast or visit it in Warpcast</p>\n      <p>2. <strong>Tap the button</strong> to claim your daily tokens</p>\n      <p>3. <strong>Tokens are sent automatically</strong> to your connected wallet</p>\n      <p>4. <strong>Come back daily</strong> for up to 2 claims per day</p>\n    </div>\n    \n    <div class=\"features\">\n      <div class=\"feature\">\n        <h4>⛓️ Base Network</h4>\n        <p>All transactions happen on Base network for fast, low-cost transfers</p>\n      </div>\n      \n      <div class=\"feature\">\n        <h4>🎯 Daily Limits</h4>\n        <p>Maximum 2 claims per day per Farcaster ID to ensure fair distribution</p>\n      </div>\n      \n      <div class=\"feature\">\n        <h4>🔐 Secure</h4>\n        <p>Uses Farcaster's signed message system for secure, authenticated claims</p>\n      </div>\n      \n      <div class=\"feature\">\n        <h4>⚡ Instant</h4>\n        <p>Tokens are transferred immediately upon successful claim</p>\n      </div>\n    </div>\n    \n    <div class=\"network-info\">\n      <p>Powered by <span class=\"highlight\">Base Network</span></p>\n      <p>Built with Farcaster Frames v2</p>\n      <p>Maximum <span class=\"highlight\">2 claims per day</span> per Farcaster ID</p>\n    </div>\n  </div>\n</body>\n</html>

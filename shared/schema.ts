@@ -7,10 +7,29 @@ export const claimSchema = z.object({
   count: z.number().min(0).max(2),
 });
 
-// API request/response schemas
+// API request/response schemas for regular API
 export const claimRequestSchema = z.object({
   farcasterId: z.string().min(1),
   toAddress: z.string().regex(/^0x[a-fA-F0-9]{40}$/, "Invalid Ethereum address"),
+});
+
+// Farcaster Frame payload schema
+export const frameActionSchema = z.object({
+  untrustedData: z.object({
+    fid: z.number(),
+    url: z.string(),
+    messageHash: z.string(),
+    timestamp: z.number(),
+    network: z.number(),
+    buttonIndex: z.number(),
+    castId: z.object({
+      fid: z.number(),
+      hash: z.string(),
+    }),
+  }),
+  trustedData: z.object({
+    messageBytes: z.string(),
+  }),
 });
 
 export const claimResponseSchema = z.object({
