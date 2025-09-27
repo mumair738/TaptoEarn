@@ -1,18 +1,29 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+// Claim tracking schema
+export const claimSchema = z.object({
+  farcasterId: z.string(),
+  date: z.string(), // YYYY-MM-DD format
+  count: z.number().min(0).max(2),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
+// API request/response schemas
+export const claimRequestSchema = z.object({
+  farcasterId: z.string().min(1),
+  toAddress: z.string().regex(/^0x[a-fA-F0-9]{40}$/, "Invalid Ethereum address"),
 });
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export const claimResponseSchema = z.object({
+  success: z.boolean(),
+  message: z.string().optional(),
+  error: z.string().optional(),
+  count: z.number().optional(),
+  txHashes: z.object({
+    zora: z.string().optional(),
+    avnt: z.string().optional(),
+  }).optional(),
+});
+
+export type Claim = z.infer<typeof claimSchema>;
+export type ClaimRequest = z.infer<typeof claimRequestSchema>;
+export type ClaimResponse = z.infer<typeof claimResponseSchema>;

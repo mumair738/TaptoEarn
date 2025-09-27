@@ -1,38 +1,77 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
+import { type Claim } from "@shared/schema";
+import fs from 'fs';
+import path from 'path';
 
-// modify the interface with any CRUD methods
-// you might need
+const DB_FILE = path.join(process.cwd(), 'db.json');
+
+interface ClaimDatabase {
+  [farcasterId: string]: {
+    date: string;
+    count: number;
+  };
+}
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  getClaim(farcasterId: string): Promise<Claim | undefined>;
+  updateClaim(farcasterId: string, date: string, count: number): Promise<void>;
+  resetDailyClaims(farcasterId: string, date: string): Promise<void>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-
-  constructor() {
-    this.users = new Map();
+export class JSONStorage implements IStorage {
+  private loadDB(): ClaimDatabase {
+    try {
+      if (!fs.existsSync(DB_FILE)) {
+        fs.writeFileSync(DB_FILE, JSON.stringify({}), 'utf-8');
+        return {};
+      }
+      const content = fs.readFileSync(DB_FILE, 'utf-8');
+      return JSON.parse(content);
+    } catch (error) {
+      console.error('Error loading database:', error);
+      return {};
+    }
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  private saveDB(db: ClaimDatabase): void {
+    try {
+      fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2), 'utf-8');
+    } catch (error) {
+      console.error('Error saving database:', error);
+    }
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+  async getClaim(farcasterId: string): Promise<Claim | undefined> {
+    const db = this.loadDB();
+    if (!db[farcasterId]) {
+      return undefined;
+    }
+    return {
+      farcasterId,
+      date: db[farcasterId].date,
+      count: db[farcasterId].count,
+    };
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async updateClaim(farcasterId: string, date: string, count: number): Promise<void> {
+    const db = this.loadDB();
+    if (!db[farcasterId]) {
+      db[farcasterId] = { date, count: 0 };
+    }
+    db[farcasterId].date = date;
+    db[farcasterId].count = count;
+    this.saveDB(db);
+  }
+
+  async resetDailyClaims(farcasterId: string, date: string): Promise<void> {
+    const db = this.loadDB();
+    if (!db[farcasterId]) {
+      db[farcasterId] = { date, count: 0 };
+    } else {
+      db[farcasterId].date = date;
+      db[farcasterId].count = 0;
+    }
+    this.saveDB(db);
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new JSONStorage();
