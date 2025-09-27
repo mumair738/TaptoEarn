@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Tap to Earn</title>
+  
+  <!-- Farcaster Frame Metadata -->
+  <meta property="fc:frame" content="vNext" />
+  <meta property="fc:frame:image" content="https://your-domain.replit.app/frame/frame-image.png" />
+  <meta property="fc:frame:button:1" content="Tap to Claim" />
+  <meta property="fc:frame:post_url" content="https://your-domain.replit.app/api/claim" />
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Tap to Earn - Farcaster Frame" />
+  <meta property="og:description" content="Earn ZORA and AVNT tokens daily on Base network" />
+  <meta property="og:image" content="https://your-domain.replit.app/frame/frame-image.png" />
+  <meta property="og:type" content="website" />
+  
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #0f1419 0%, #1a2332 100%);
+      color: white;
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .container {
+      text-align: center;
+      max-width: 600px;
+      width: 100%;
+    }
+    
+    h2 {
+      font-size: 2.5em;
+      margin-bottom: 0.5em;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .subtitle {
+      font-size: 1.2em;
+      color: #94a3b8;
+      margin-bottom: 2em;
+    }
+    
+    .rewards {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 2em 0;
+      flex-wrap: wrap;
+    }
+    
+    .reward-card {
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 12px;
+      padding: 20px;
+      min-width: 120px;
+    }
+    
+    .reward-symbol {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #3b82f6;
+    }
+    
+    .reward-amount {
+      font-family: 'Courier New', monospace;
+      font-size: 1.1em;
+      color: #10b981;
+      margin-top: 5px;
+    }
+    
+    #claimBtn {
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      border: none;
+      border-radius: 50px;
+      color: white;
+      font-size: 1.2em;
+      font-weight: bold;
+      padding: 15px 40px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 20px;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    }
+    
+    #claimBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+    }
+    
+    #claimBtn:active {
+      transform: translateY(0);
+    }
+    
+    #claimBtn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    #status {
+      margin: 20px 0;
+      font-size: 1.1em;
+      padding: 15px;
+      border-radius: 8px;
+      background: rgba(15, 20, 25, 0.5);
+      border-left: 4px solid #3b82f6;
+    }
+    
+    .input-group {
+      margin: 15px 0;
+      text-align: left;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: #94a3b8;
+      font-weight: bold;
+    }
+    
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #374151;
+      border-radius: 8px;
+      background: rgba(17, 24, 39, 0.8);
+      color: white;
+      font-size: 1em;
+      box-sizing: border-box;
+    }
+    
+    input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    
+    .network-info {
+      margin-top: 2em;
+      font-size: 0.9em;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Tap to Earn</h2>
+    <div class="subtitle">Earn tokens daily on Base Network</div>
+    
+    <div class="rewards">
+      <div class="reward-card">
+        <div class="reward-symbol">ZORA</div>
+        <div class="reward-amount">+0.00001</div>
+      </div>
+      <div class="reward-card">
+        <div class="reward-symbol">AVNT</div>
+        <div class="reward-amount">+0.000001</div>
+      </div>
+    </div>
+    
+    <div class="input-group">
+      <label for="farcasterId">Farcaster ID:</label>
+      <input type="text" id="farcasterId" placeholder="Enter your Farcaster ID" />
+    </div>
+    
+    <div class="input-group">
+      <label for="walletAddress">Wallet Address:</label>
+      <input type="text" id="walletAddress" placeholder="0x..." />
+    </div>
+    
+    <button id="claimBtn">Tap to Claim</button>
+    
+    <p id="status">Connect your wallet and tap to claim rewards (max 2/day)</p>
+    
+    <div class="network-info">
+      <p>Powered by Base Network</p>
+      <p>Maximum 2 claims per day per Farcaster ID</p>
+    </div>
+  </div>
+
+  <script>
+    async function claim() {
+      const farcasterId = document.getElementById('farcasterId').value.trim();
+      const toAddress = document.getElementById('walletAddress').value.trim();
+      const statusEl = document.getElementById('status');
+      const btnEl = document.getElementById('claimBtn');
+      
+      if (!farcasterId) {
+        statusEl.innerText = 'Please enter your Farcaster ID';
+        statusEl.style.borderLeftColor = '#ef4444';
+        return;
+      }
+      
+      if (!toAddress) {
+        statusEl.innerText = 'Please enter your wallet address';
+        statusEl.style.borderLeftColor = '#ef4444';
+        return;
+      }
+      
+      if (!toAddress.match(/^0x[a-fA-F0-9]{40}$/)) {
+        statusEl.innerText = 'Invalid wallet address format';
+        statusEl.style.borderLeftColor = '#ef4444';
+        return;
+      }
+      
+      btnEl.disabled = true;
+      btnEl.innerText = 'Processing...';
+      statusEl.innerText = 'Claiming tokens, please wait...';
+      statusEl.style.borderLeftColor = '#f59e0b';
+      
+      try {
+        const response = await fetch('/api/claim', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ 
+            farcasterId: farcasterId,
+            toAddress: toAddress 
+          })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          statusEl.innerText = `Success! You have claimed ${result.count} time(s) today. ${result.txHashes ? 'TX: ' + Object.values(result.txHashes).join(', ') : ''}`;
+          statusEl.style.borderLeftColor = '#10b981';
+          
+          // Update button if daily limit reached
+          if (result.count >= 2) {
+            btnEl.innerText = 'Daily Limit Reached';
+            btnEl.disabled = true;
+          } else {
+            btnEl.innerText = 'Tap to Claim';
+            btnEl.disabled = false;
+          }
+        } else {
+          statusEl.innerText = `Failed: ${result.message || result.error}`;
+          statusEl.style.borderLeftColor = '#ef4444';
+          btnEl.innerText = 'Tap to Claim';
+          btnEl.disabled = false;
+        }
+      } catch (error) {
+        console.error('Claim error:', error);
+        statusEl.innerText = 'Network error. Please try again.';
+        statusEl.style.borderLeftColor = '#ef4444';
+        btnEl.innerText = 'Tap to Claim';
+        btnEl.disabled = false;
+      }
+    }
+    
+    // Check claim status on load
+    async function checkClaimStatus() {
+      const farcasterId = document.getElementById('farcasterId').value.trim();
+      if (!farcasterId) return;
+      
+      try {
+        const response = await fetch(`/api/claim-status/${farcasterId}`);
+        const status = await response.json();
+        
+        if (status.count >= 2) {
+          document.getElementById('claimBtn').disabled = true;
+          document.getElementById('claimBtn').innerText = 'Daily Limit Reached';
+        }
+        
+        if (status.count > 0) {
+          document.getElementById('status').innerText = `You have claimed ${status.count}/2 times today. ${status.remaining} claims remaining.`;
+        }
+      } catch (error) {
+        console.error('Status check error:', error);
+      }
+    }
+    
+    document.getElementById('claimBtn').onclick = claim;
+    document.getElementById('farcasterId').addEventListener('blur', checkClaimStatus);
+  </script>
+</body>
+</html>
